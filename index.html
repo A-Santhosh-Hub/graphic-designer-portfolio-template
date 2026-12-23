@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ✏️ EDIT: your name, role and a one-line summary. Keep the title under ~60 characters. -->
+  <title>Your Name — Graphic Designer</title>
+  <meta name="description" content="Your Name is a graphic designer creating brand identities, posters, packaging, social media kits and illustration. Selected work, process and contact.">
+  <meta name="author" content="Your Name">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f2efe8">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Share preview (WhatsApp, LinkedIn, X…). After publishing, use the FULL address for the image,
+       e.g. https://your-site.netlify.app/assets/img/og-image.jpg -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Your Name — Portfolio">
+  <meta property="og:title" content="Your Name — Graphic Designer">
+  <meta property="og:description" content="Brand identity, posters, packaging and social media design. See the work, the process and get in touch.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Your Name, graphic designer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your Name — Graphic Designer">
+  <meta name="twitter:description" content="Brand identity, posters, packaging and social media design.">
+  <meta name="twitter:image" content="assets/img/og-image.jpg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23f2efe8'/%3E%3Ccircle cx='15' cy='22' r='10' fill='%23e63b2e'/%3E%3Cpath d='M23 7l12 23H11z' fill='%232449e8' fill-opacity='.85'/%3E%3Crect x='22' y='22' width='11' height='11' fill='%23ffc21a'/%3E%3C/svg%3E">
+
+  <!-- Structured data for search engines. ✏️ EDIT the values. -->
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Person",
+ "name": "Your Name",
+ "jobTitle": "Graphic Designer",
+ "description": "Graphic designer creating brand identities, posters, packaging, social media kits and illustration.",
+ "image": "assets/img/profile.webp",
+ "email": "mailto:you@example.com",
+ "knowsAbout": ["Graphic design", "Brand identity", "Logo design", "Poster design", "Packaging design", "Social media design", "Illustration", "Typography", "Adobe Illustrator", "Adobe Photoshop", "Adobe InDesign", "Figma"]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- ============ PRELOADER: four ink plates come into register ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__mark">
+    <svg class="reg" viewBox="0 0 60 60"><circle cx="30" cy="30" r="15"/><path d="M30 2v56M2 30h56"/></svg>
+    <!-- ✏️ EDIT: your initials -->
+    <div class="plates" id="plates">
+      <span class="plate plate--c">YN</span>
+      <span class="plate plate--m">YN</span>
+      <span class="plate plate--y">YN</span>
+      <span class="plate plate--k">YN</span>
+    </div>
+    <svg class="reg" viewBox="0 0 60 60"><circle cx="30" cy="30" r="15"/><path d="M30 2v56M2 30h56"/></svg>
+  </div>
+  <div class="loader__row"><span>Preparing artboards</span><b><span id="loadPct">0</span>%</b></div>
+  <div class="loader__bar"><i id="loadBar"></i></div>
+  <div class="loader__cmyk"><i></i><i></i><i></i><i></i></div>
+</div>
+
+<!-- ============ DESIGN-APP CHROME ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="ruler ruler--x" aria-hidden="true"><div class="ruler__in" id="rulerX"></div><i class="ruler__mark" id="markX"></i></div>
+<div class="ruler ruler--y" aria-hidden="true"><div class="ruler__in" id="rulerY"></div><i class="ruler__mark" id="markY"></i></div>
+<div class="ruler__corner" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></div>
+<div class="gridlay" id="gridlay" aria-hidden="true"><div class="wrap gridlay__in" id="gridlayIn"></div></div>
+<div class="cursor" id="cursor" aria-hidden="true">
+  <svg class="cursor__arrow" viewBox="0 0 24 24"><path d="M3 2l7.4 19.2 2.7-8 8-2.9z"/></svg>
+  <span class="cursor__xy" id="cursorXY">X 0 · Y 0</span>
+  <span class="cursor__label" id="cursorLabel">View</span>
+</div>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="22" r="10" class="f1"/><path d="M23 7l12 23H11z" class="f2 mul"/><rect x="22" y="22" width="11" height="11" class="f3 mul"/></svg>
+    <span>YN<sup>®</sup></span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#process">Process</a>
+    <a href="#work">Work</a>
+    <a href="#posters">Posters</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#lab">Lab</a>
+  </nav>
+  <div class="nav__tools">
+    <div class="swatches" role="group" aria-label="Colour theme">
+      <button class="swatch is-on" data-theme="bauhaus" aria-label="Bauhaus colours" style="--a:#e63b2e;--b:#2449e8;--c:#ffc21a"><i></i><i></i><i></i></button>
+      <button class="swatch" data-theme="neon" aria-label="Neon colours" style="--a:#ff2e88;--b:#00a8ff;--c:#c6ff00"><i></i><i></i><i></i></button>
+      <button class="swatch" data-theme="earth" aria-label="Earth colours" style="--a:#c8553d;--b:#55803a;--c:#f2c14e"><i></i><i></i><i></i></button>
+      <button class="swatch" data-theme="mono" aria-label="Black and white" style="--a:#1a1a1a;--b:#6d6d6d;--c:#c9c9c9"><i></i><i></i><i></i></button>
+    </div>
+    <button class="nav__grid" id="gridBtn" aria-pressed="false" title="Show layout grid (G)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16M10 2v16M16 2v16"/></svg></button>
+    <span class="nav__zoom" aria-hidden="true"><span id="navPct">0</span>%</span>
+  </div>
+  <a href="#contact" class="btn btn--ink btn--sm">Hire me</a>
+  <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="mnav" id="mnav">
+  <a href="#process">Process</a><a href="#work">Work</a><a href="#posters">Posters</a><a href="#about">About</a><a href="#services">Services</a><a href="#lab">Lab</a><a href="#contact">Contact</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <p class="artlabel">Artboard 01 — Hero <span>1440 × 900 px</span></p>
+
+  <!-- floating vector shapes: drag them around -->
+  <div class="shapes" id="shapes" aria-hidden="true">
+    <div class="shape" data-name="Ellipse" data-depth=".5" style="--x:70%;--y:13%;--s:150px;--r:0deg;--d:.15s"><div class="shape__in"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" class="f1"/></svg></div></div>
+    <div class="shape" data-name="Half circle" data-depth=".8" style="--x:5%;--y:60%;--s:130px;--r:20deg;--d:.25s"><div class="shape__in shape__in--b"><svg viewBox="0 0 100 100"><path d="M0 75a50 50 0 0 1 100 0z" class="f2"/></svg></div></div>
+    <div class="shape" data-name="Triangle" data-depth="1.1" style="--x:85%;--y:47%;--s:124px;--r:-12deg;--d:.35s"><div class="shape__in"><svg viewBox="0 0 100 100"><path d="M50 4l46 88H4z" class="f3"/></svg></div></div>
+    <div class="shape" data-name="Rectangle" data-depth="1.4" style="--x:57%;--y:74%;--s:64px;--r:18deg;--d:.45s"><div class="shape__in shape__in--b"><svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" class="fk"/></svg></div></div>
+    <div class="shape" data-name="Path" data-depth=".7" style="--x:31%;--y:9%;--s:150px;--r:-6deg;--d:.55s"><div class="shape__in"><svg viewBox="0 0 120 60"><path d="M6 40q12-28 24 0t24 0 24 0 24 0" class="sk"/></svg></div></div>
+    <div class="shape" data-name="Star" data-depth="1.6" style="--x:91%;--y:25%;--s:72px;--r:0deg;--d:.65s"><div class="shape__in shape__in--spin"><svg viewBox="0 0 100 100"><path d="M50 0l9 34 34-9-25 25 25 25-34-9-9 34-9-34-34 9 25-25L7 25l34 9z" class="fk"/></svg></div></div>
+    <div class="shape" data-name="Ring" data-depth=".9" style="--x:47%;--y:21%;--s:92px;--r:0deg;--d:.75s"><div class="shape__in shape__in--b"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" class="ring"/></svg></div></div>
+    <div class="shape" data-name="Plus" data-depth="1.3" style="--x:44%;--y:83%;--s:56px;--r:12deg;--d:.85s"><div class="shape__in"><svg viewBox="0 0 100 100"><path d="M38 0h24v38h38v24H62v38H38V62H0V38h38z" class="f1"/></svg></div></div>
+    <div class="shape shape--dots" data-name="Dot grid" data-depth=".4" style="--x:76%;--y:34%;--s:110px;--r:0deg;--d:.95s"><div class="shape__in"></div></div>
+  </div>
+
+  <div class="hero__inner wrap">
+    <!-- ✏️ EDIT: your name and one line about you -->
+    <h1 class="hero__hi">Hi, I’m <b>Your Name</b> — a graphic designer crafting brands, posters &amp; visual systems.</h1>
+    <p class="hero__title" aria-label="Visuals that speak">
+      <span class="hero__line" aria-hidden="true"><span class="kin" data-kinetic>VISUALS</span></span>
+      <span class="hero__line hero__line--2" aria-hidden="true"><em class="serif">that</em><span class="kin kin--outline" data-kinetic>SPEAK</span></span>
+      <svg class="pen" viewBox="0 0 1000 400" aria-hidden="true">
+        <path class="pen__path" pathLength="1" d="M30 340C250 430 420 90 620 180S880 70 975 40"/>
+        <g class="pen__ui">
+          <path class="pen__h" d="M30 340L250 430M420 90L820 270M880 70L975 40"/>
+          <circle class="pen__hd" cx="250" cy="430" r="6"/><circle class="pen__hd" cx="420" cy="90" r="6"/><circle class="pen__hd" cx="820" cy="270" r="6"/><circle class="pen__hd" cx="880" cy="70" r="6"/>
+          <rect class="pen__a" x="22" y="332" width="16" height="16"/><rect class="pen__a" x="612" y="172" width="16" height="16"/><rect class="pen__a" x="967" y="32" width="16" height="16"/>
+        </g>
+      </svg>
+    </p>
+    <div class="hero__foot">
+      <div class="hero__meta">
+        <span><i class="dot dot--1"></i>Brand · Print · Digital</span>
+        <span><i class="dot dot--2"></i>Based in Your City</span>
+        <span><i class="dot dot--3"></i>Open to work</span>
+      </div>
+      <a class="scrollcue" href="#process"><span>Scroll</span><i></i></a>
+    </div>
+  </div>
+  <div class="badge" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><path id="badgeCirc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#badgeCirc">AVAILABLE FOR WORK ✺ AVAILABLE FOR WORK ✺ </textPath></text></svg>
+    <span>✺</span>
+  </div>
+  <p class="hint" aria-hidden="true">psst… drag the shapes · press <kbd>G</kbd> for the grid</p>
+</section>
+
+<!-- ============ CROSSED MARQUEE BANDS ============ -->
+<div class="xbands" id="xbands" aria-hidden="true">
+  <div class="band band--a"><div class="band__track" data-marquee="1"><span>Branding</span><b>✺</b><span>Posters</span><b>✺</b><span class="serif">Packaging</span><b>✺</b><span>Social media</span><b>✺</b><span>Illustration</span><b>✺</b><span class="serif">Typography</span><b>✺</b></div></div>
+  <div class="band band--b"><div class="band__track" data-marquee="-1"><span>Logos</span><b>●</b><span class="serif">Layouts</span><b>▲</b><span>Colour</span><b>■</b><span>Grids</span><b>●</b><span class="serif">Ideas</span><b>▲</b><span>Motion</span><b>■</b></div></div>
+</div>
+
+<!-- ============ PROCESS: a logo is built as you scroll ============ -->
+<section class="process" id="process">
+  <div class="process__pin">
+    <div class="process__head wrap">
+      <div>
+        <p class="eyebrow eyebrow--light">Scroll to design</p>
+        <h2 class="title">From <em>sketch</em> to brand</h2>
+      </div>
+      <p class="process__lead">Every identity starts on paper. Keep scrolling and watch this one go from pencil to mockups.</p>
+    </div>
+
+    <div class="studio">
+      <div class="studio__bar"><span class="dots"><i></i><i></i><i></i></span><span class="studio__file">brand-identity_<b>v3</b>.ai @ <span id="zoomPct">100</span>% (CMYK/Preview)</span><span class="studio__ws">Essentials ▾</span></div>
+      <div class="studio__body">
+        <ul class="tools" id="tools" aria-hidden="true">
+          <li data-tool="0" title="Pencil"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></li>
+          <li data-tool="1" title="Grid"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v20M2 12h20"/></svg></li>
+          <li data-tool="2" title="Pen"><svg viewBox="0 0 24 24"><path d="M12 3l6 9-6 9-6-9z"/><circle cx="12" cy="12" r="1.6"/><path d="M12 13.6V21"/></svg></li>
+          <li data-tool="3" title="Fill"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7-7 7z"/><path d="M20 15c0 2-1 3-1.5 3S17 17 17 15c0-1 1.5-3 1.5-3S20 14 20 15z"/></svg></li>
+          <li data-tool="4" title="Artboards"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/><path d="M5 2v3M19 2v3M5 19v3M19 19v3M2 5h3M2 19h3M19 5h3M19 19h3"/></svg></li>
+          <li class="tools__sw"><i></i><i></i></li>
+        </ul>
+
+        <div class="canvas" id="canvasStage">
+          <div class="artboard" id="artboard">
+            <span class="artboard__name">Logo — Artboard 1</span>
+            <svg class="mark" viewBox="0 0 400 400" aria-label="A logo being designed step by step" role="img">
+              <defs>
+                <clipPath id="fillClip"><rect id="fillRect" x="0" y="400" width="400" height="400"/></clipPath>
+                <!-- ✏️ the finished logo (also used on the mockups) -->
+                <symbol id="markFinal" viewBox="0 0 400 400">
+                  <circle cx="160" cy="215" r="100" class="f1"/>
+                  <path d="M235 80L355 300H115z" class="f2 mul"/>
+                  <rect x="240" y="225" width="95" height="95" class="f3 mul"/>
+                </symbol>
+              </defs>
+              <g class="lyr" id="lyrSketch"><path class="sk" id="sk1" pathLength="1"/><path class="sk" id="sk2" pathLength="1"/><path class="sk" id="sk3" pathLength="1"/><path class="sk" id="sk4" pathLength="1"/></g>
+              <g class="lyr" id="lyrGrid">
+                <circle class="gd" cx="160" cy="215" r="100" pathLength="1"/>
+                <circle class="gd" cx="160" cy="215" r="62" pathLength="1"/>
+                <circle class="gd" cx="160" cy="215" r="38" pathLength="1"/>
+                <circle class="gd" cx="287.5" cy="272.5" r="47.5" pathLength="1"/>
+                <path class="gd" d="M0 300H400" pathLength="1"/>
+                <path class="gd" d="M0 215H400" pathLength="1"/>
+                <path class="gd" d="M160 0V400" pathLength="1"/>
+                <path class="gd" d="M235 0V400" pathLength="1"/>
+                <path class="gd" d="M191.4 0L409.6 400" pathLength="1"/>
+                <path class="gd" d="M278.6 0L60.4 400" pathLength="1"/>
+              </g>
+              <g class="lyr" clip-path="url(#fillClip)"><use href="#markFinal" width="400" height="400"/></g>
+              <g class="lyr" id="lyrVec">
+                <circle class="vp" cx="160" cy="215" r="100" pathLength="1"/>
+                <path class="vp" d="M235 80L355 300H115z" pathLength="1"/>
+                <rect class="vp" x="240" y="225" width="95" height="95" pathLength="1"/>
+                <g class="anchors" id="anchors">
+                  <path class="hd" d="M105 115H215M105 315H215M60 160V270M260 160V270"/>
+                  <circle class="hdot" cx="105" cy="115" r="3.5"/><circle class="hdot" cx="215" cy="115" r="3.5"/><circle class="hdot" cx="105" cy="315" r="3.5"/><circle class="hdot" cx="215" cy="315" r="3.5"/>
+                  <circle class="hdot" cx="60" cy="160" r="3.5"/><circle class="hdot" cx="60" cy="270" r="3.5"/><circle class="hdot" cx="260" cy="160" r="3.5"/><circle class="hdot" cx="260" cy="270" r="3.5"/>
+                  <rect class="anc" x="156" y="111" width="8" height="8"/><rect class="anc" x="156" y="311" width="8" height="8"/><rect class="anc" x="56" y="211" width="8" height="8"/><rect class="anc" x="256" y="211" width="8" height="8"/>
+                  <rect class="anc" x="231" y="76" width="8" height="8"/><rect class="anc" x="351" y="296" width="8" height="8"/><rect class="anc" x="111" y="296" width="8" height="8"/>
+                  <rect class="anc" x="236" y="221" width="8" height="8"/><rect class="anc" x="331" y="221" width="8" height="8"/><rect class="anc" x="331" y="316" width="8" height="8"/><rect class="anc" x="236" y="316" width="8" height="8"/>
+                </g>
+              </g>
+            </svg>
+            <p class="wordmark" id="wordmark">YOUR BRAND<small>Studio · Est. 2026</small></p>
+          </div>
+
+          <div class="mock mock--card"><svg viewBox="0 0 400 400"><use href="#markFinal"/></svg><p>Your Brand<small>hello@yourbrand.com</small></p></div>
+          <div class="mock mock--phone"><div class="phone__screen"><svg viewBox="0 0 400 400"><use href="#markFinal"/></svg><b>YOUR BRAND</b></div></div>
+          <div class="mock mock--tote"><i class="tote__h"></i><svg viewBox="0 0 400 400"><use href="#markFinal"/></svg></div>
+          <div class="mock mock--poster"><svg viewBox="0 0 400 400"><use href="#markFinal"/></svg><b>YOUR<br>BRAND</b><small>Launch · 2026</small></div>
+          <div class="ppal" id="procPalette"><i style="--c:var(--c1);--k:0"></i><i style="--c:var(--c2);--k:1"></i><i style="--c:var(--c3);--k:2"></i><i style="--c:var(--ink);--k:3"></i><i style="--c:var(--paper);--k:4"></i></div>
+        </div>
+
+        <aside class="panel">
+          <p class="panel__h">Steps</p>
+          <ol class="steps" id="steps">
+            <li><b>01</b><div><h3>Sketch</h3><p>Loose ideas on paper — dozens of them, most thrown away.</p></div></li>
+            <li><b>02</b><div><h3>Grid &amp; geometry</h3><p>Circles and guides give the mark balance and rhythm.</p></div></li>
+            <li><b>03</b><div><h3>Vector</h3><p>Clean bézier paths with as few anchor points as possible.</p></div></li>
+            <li><b>04</b><div><h3>Colour</h3><p>A palette that works on screen, in print and in one colour.</p></div></li>
+            <li><b>05</b><div><h3>Mockups</h3><p>Cards, screens, bags and posters — the brand in real life.</p></div></li>
+          </ol>
+          <p class="panel__h">Layers</p>
+          <ul class="layers" id="layers">
+            <li style="--lc:#888">Mockups</li>
+            <li style="--lc:var(--c3)">Colour</li>
+            <li style="--lc:var(--ink)">Vector paths</li>
+            <li style="--lc:#18a0fb">Construction</li>
+            <li style="--lc:#999">Sketch</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="studio__foot"><span>Step <b id="stepNo">01</b> / 05</span><div class="studio__prog"><i id="procBar"></i></div><span id="stepName">Sketch</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SELECTED WORK (built from js/data.js) ============ -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="work__head">
+      <p class="eyebrow">Selected work · 2022 — 2026</p>
+      <h2 class="title" data-reveal="up">Things I’ve <em>made</em></h2>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter work"></div>
+    </div>
+    <div class="wgrid" id="workGrid"></div>
+  </div>
+</section>
+
+<!-- ============ POSTERS: horizontal slides ============ -->
+<section class="posters" id="posters">
+  <div class="posters__pin">
+    <p class="posters__bg" id="postersBg" aria-hidden="true">POSTERS ✺ POSTERS ✺ POSTERS</p>
+    <div class="posters__head wrap">
+      <p class="eyebrow eyebrow--light">Poster series · keep scrolling</p>
+      <h2 class="title">Print <em>matters</em></h2>
+    </div>
+    <div class="ptrack" id="ptrack"></div>
+    <p class="posters__count"><b id="pIdx">01</b> / <span id="pTotal">08</span></p>
+  </div>
+</section>
+
+<!-- ============ STATEMENT: words fill as you scroll, shape morphs ============ -->
+<section class="statement" id="statement">
+  <svg class="blob" viewBox="-120 -120 240 240" aria-hidden="true">
+    <defs><linearGradient id="blobGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient></defs>
+    <path id="blobPath" fill="url(#blobGrad)"/>
+    <path id="blobLine" class="blob__line"/>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow">Philosophy</p>
+    <!-- ✏️ EDIT: your design philosophy. <mark> = highlighted word, <i class="ico ..."> = little shape -->
+    <p class="statement__text" id="statementText">Good design is <mark>clear</mark> before it is clever. I turn ideas <i class="ico ico--circle"></i> into brand identities, posters and visual systems <i class="ico ico--tri"></i> that people <mark>notice</mark>, remember and come back to — balancing grids, colour and type <i class="ico ico--sq"></i> with a little bit of <mark>play</mark>.</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap about__grid">
+    <figure class="about__photo" data-reveal="up">
+      <div class="halftone">
+        <!-- ✏️ EDIT: your photo (portrait, about 900 × 1100) -->
+        <img src="assets/img/profile.webp" alt="Portrait of Your Name" width="900" height="1100" loading="lazy">
+      </div>
+      <i class="crop crop--tl"></i><i class="crop crop--tr"></i><i class="crop crop--bl"></i><i class="crop crop--br"></i>
+      <figcaption><span>portrait_final.webp</span><span>Image Trace: Halftone</span></figcaption>
+    </figure>
+
+    <div class="about__text">
+      <p class="eyebrow">About</p>
+      <h2 class="title" data-reveal="up">Hello, I’m <em>Your&nbsp;Name</em></h2>
+      <div class="about__copy" data-reveal="up">
+        <!-- ✏️ EDIT: your story -->
+        <p>I’m a graphic designer who loves bold colour, strong grids and ideas you can explain in one sentence. For the last few years I’ve designed logos, posters, packaging and social media for brands of every size.</p>
+        <p>I care about the details nobody notices — kerning, alignment, the perfect shade of yellow — because together they make work people remember.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="6">0</b><sup>+</sup><span>Years designing</span></div>
+        <div class="stat"><b data-count="120">0</b><sup>+</sup><span>Projects delivered</span></div>
+        <div class="stat"><b data-count="40">0</b><sup>+</sup><span>Happy clients</span></div>
+        <div class="stat"><b data-count="9">0</b><span>Design awards</span></div>
+      </div>
+      <h3 class="h-sm">Experience</h3>
+      <ol class="xp">
+        <li data-reveal="up"><b>2023 — Now</b><span>Senior Graphic Designer</span><em>Company Name · City</em></li>
+        <li data-reveal="up"><b>2021 — 2023</b><span>Graphic Designer</span><em>Company Name · City</em></li>
+        <li data-reveal="up"><b>2019 — 2021</b><span>Junior Designer</span><em>Company Name · City</em></li>
+      </ol>
+      <h3 class="h-sm">Education</h3>
+      <p class="about__edu">Your Degree in Visual Communication — Your University, Year</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h3 class="h-sm h-sm--kit">Toolkit</h3>
+    <!-- ✏️ EDIT: tools. --c = text colour, --bg = chip colour, --v = skill level -->
+    <div class="kit">
+      <div class="sw" style="--c:#31a8ff;--bg:#001e36"><div class="sw__chip"><b>Ps</b></div><div class="sw__info"><strong>Photoshop</strong><span>Retouch · Compositing</span><div class="sw__bar"><i style="--v:95%"></i></div><small>95%</small></div></div>
+      <div class="sw" style="--c:#ff9a00;--bg:#330000"><div class="sw__chip"><b>Ai</b></div><div class="sw__info"><strong>Illustrator</strong><span>Logos · Vector art</span><div class="sw__bar"><i style="--v:95%"></i></div><small>95%</small></div></div>
+      <div class="sw" style="--c:#ff3366;--bg:#49021f"><div class="sw__chip"><b>Id</b></div><div class="sw__info"><strong>InDesign</strong><span>Layout · Print</span><div class="sw__bar"><i style="--v:85%"></i></div><small>85%</small></div></div>
+      <div class="sw" style="--c:#9999ff;--bg:#00005b"><div class="sw__chip"><b>Ae</b></div><div class="sw__info"><strong>After Effects</strong><span>Animated logos</span><div class="sw__bar"><i style="--v:70%"></i></div><small>70%</small></div></div>
+      <div class="sw" style="--c:#a259ff;--bg:#1e1e1e"><div class="sw__chip"><b>Fg</b></div><div class="sw__info"><strong>Figma</strong><span>Social kits · UI</span><div class="sw__bar"><i style="--v:85%"></i></div><small>85%</small></div></div>
+      <div class="sw" style="--c:#f5792a;--bg:#1b1b1b"><div class="sw__chip"><b>Bl</b></div><div class="sw__info"><strong>Blender</strong><span>3D mockups</span><div class="sw__bar"><i style="--v:55%"></i></div><small>55%</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--light">Services</p>
+    <h2 class="title" data-reveal="up">What I can <em>do</em> for you</h2>
+    <div class="svgrid">
+      <article class="svc"><div class="svc__fill"></div><span class="svc__no">01</span><span class="svc__arrow" aria-hidden="true">→</span>
+        <svg class="svc__ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="26" cy="36" r="16" pathLength="1"/><path d="M38 12l18 34H20z" pathLength="1"/></svg>
+        <h3>Brand identity</h3><p>Logos, colour, type and guidelines that keep a brand consistent everywhere.</p></article>
+      <article class="svc"><div class="svc__fill"></div><span class="svc__no">02</span><span class="svc__arrow" aria-hidden="true">→</span>
+        <svg class="svc__ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="6" width="32" height="52" pathLength="1"/><path d="M22 16h20M22 24h14M22 48h20" pathLength="1"/></svg>
+        <h3>Posters &amp; print</h3><p>Posters, flyers, brochures and books — designed for paper and ready for the printer.</p></article>
+      <article class="svc"><div class="svc__fill"></div><span class="svc__no">03</span><span class="svc__arrow" aria-hidden="true">→</span>
+        <svg class="svc__ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 20l22-12 22 12v26L32 58 10 46z" pathLength="1"/><path d="M10 20l22 12 22-12M32 32v26" pathLength="1"/></svg>
+        <h3>Packaging</h3><p>Boxes, labels and bags that stand out on the shelf and feel good in the hand.</p></article>
+      <article class="svc"><div class="svc__fill"></div><span class="svc__no">04</span><span class="svc__arrow" aria-hidden="true">→</span>
+        <svg class="svc__ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="5" width="28" height="54" rx="5" pathLength="1"/><path d="M32 42s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z" pathLength="1"/></svg>
+        <h3>Social media kits</h3><p>Post and story templates, carousels and covers that keep a feed on-brand.</p></article>
+      <article class="svc"><div class="svc__fill"></div><span class="svc__no">05</span><span class="svc__arrow" aria-hidden="true">→</span>
+        <svg class="svc__ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l14 22-14 30-14-30z" pathLength="1"/><circle cx="32" cy="29" r="4" pathLength="1"/><path d="M32 33v25" pathLength="1"/></svg>
+        <h3>Illustration</h3><p>Custom vector illustrations, icons and patterns with a recognisable style.</p></article>
+      <article class="svc"><div class="svc__fill"></div><span class="svc__no">06</span><span class="svc__arrow" aria-hidden="true">→</span>
+        <svg class="svc__ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="38" cy="32" r="20" pathLength="1"/><path d="M33 23l14 9-14 9z" pathLength="1"/><path d="M4 24h9M2 32h11M4 40h9" pathLength="1"/></svg>
+        <h3>Motion graphics</h3><p>Animated logos, social videos and kinetic type that bring a brand to life.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENTS ============ -->
+<div class="clients" aria-label="Clients">
+  <div class="clients__track" id="clientsTrack" data-marquee="1"></div>
+</div>
+
+<!-- ============ PALETTE LAB ============ -->
+<section class="lab" id="lab">
+  <div class="wrap lab__head">
+    <p class="eyebrow">Playground</p>
+    <h2 class="title" data-reveal="up">Palette <em>lab</em></h2>
+    <p class="lab__sub">Press <kbd>Space</kbd> or the button for a fresh colour palette. Click a colour to copy its hex code, lock the ones you love, then paint this whole website with it.</p>
+    <div class="lab__actions">
+      <button class="btn btn--ink" id="labGen">Generate ↻</button>
+      <button class="btn btn--line" id="labApply">Paint the site</button>
+      <button class="btn btn--line" id="labReset">Reset</button>
+      <span class="lab__mode" id="labMode">Bauhaus palette</span>
+    </div>
+  </div>
+  <div class="lab__cols" id="labCols"></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <!-- ✏️ the particle text: change data-text -->
+  <canvas class="contact__canvas" id="talkCanvas" data-text="LET’S TALK" aria-hidden="true"></canvas>
+  <h2 class="sr-only">Contact</h2>
+  <div class="wrap contact__grid">
+    <div>
+      <p class="eyebrow eyebrow--light">Have a project in mind?</p>
+      <!-- ✏️ EDIT: your email (both places) -->
+      <a class="mail" id="mail" href="mailto:you@example.com" data-cursor="Write">you@example.com</a>
+      <p class="contact__note">Open to full-time roles and freelance projects. I usually reply within a day.</p>
+      <div class="contact__btns">
+        <a class="btn btn--c1" href="assets/resume.pdf" download>Download resume ↓</a>
+        <a class="btn btn--line" href="https://wa.me/15550000000" target="_blank" rel="noopener">WhatsApp ↗</a>
+      </div>
+    </div>
+    <!-- ✏️ EDIT: your profile links -->
+    <ul class="socials">
+      <li><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a></li>
+      <li><a href="https://dribbble.com/" target="_blank" rel="noopener">Dribbble</a></li>
+      <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+  <footer class="foot wrap">
+    <span>© 2026 Your Name</span>
+    <button class="totop" id="toTop">Back to top ↑</button>
+    <span>Designed &amp; built with HTML, CSS &amp; JS</span>
+  </footer>
+</section>
+</main>
+
+<!-- ============ PROJECT LIGHTBOX ============ -->
+<dialog class="lb" id="lb" aria-label="Project">
+  <div class="lb__stage" id="lbStage">
+    <div class="lb__track" id="lbTrack"></div>
+    <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="Previous image">←</button>
+    <button class="lb__nav lb__nav--next" id="lbNext" aria-label="Next image">→</button>
+    <div class="lb__dots" id="lbDots"></div>
+  </div>
+  <aside class="lb__info">
+    <p class="lb__cat" id="lbCat"></p>
+    <h2 id="lbTitle"></h2>
+    <p class="lb__desc" id="lbDesc"></p>
+    <dl class="lb__dl"><dt>Year</dt><dd id="lbYear"></dd><dt>Role</dt><dd id="lbRole"></dd><dt>Tools</dt><dd id="lbTools"></dd></dl>
+    <p class="lb__count"><b id="lbIdx">01</b> / <span id="lbTotal">03</span></p>
+  </aside>
+  <button class="lb__close" id="lbClose" aria-label="Close">✕</button>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
